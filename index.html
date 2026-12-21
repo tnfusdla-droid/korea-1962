@@ -1,0 +1,153 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>1962 : 대한민국 건설</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#132d30;color:#fff7dc;font:16px/1.5 system-ui,sans-serif;word-break:keep-all}main{max-width:1260px;margin:auto;padding:14px 22px}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:14px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-1px}h1 b{color:#ffcb62;font:900 28px monospace}button{background:#26464a;color:inherit;border:1px solid #47686a;border-radius:9px;cursor:pointer;font:bold 14px system-ui;padding:10px;touch-action:manipulation}button:hover{filter:brightness(1.12)}button:disabled{opacity:.48;cursor:default}.gold{background:#ffcb61;box-shadow:0 3px #bb8034;color:#253637;border:0;font-size:16px;padding:12px 22px}section{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px}.map{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 4px #0e2122}canvas{display:block;width:100%;image-rendering:pixelated}#grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(7,1fr)}#grid button{border:0;background:none;border-radius:0;padding:0;position:relative}#grid button:hover,#grid .pick{background:#fff2ae33;box-shadow:inset 0 0 0 3px #fff2bd}#grid .pick:after{content:'＋';color:white;text-shadow:0 1px 4px #000;font-size:22px}.stats{display:flex;background:#234548;border-radius:10px;margin-bottom:12px;padding:10px 0}.stats div{flex:1;text-align:center;border-right:1px solid #406062}.stats div:last-child{border:0}small{font-size:13px;color:#b6cecb;display:block}.stats b{font-size:19px}.stats div:first-child b,strong{color:#ffda85}#tools{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}#tools button{padding:5px 0}#tools canvas{width:52px;margin:auto}#tools .on{border-color:#ffd470;color:#183634;background:#f7dc94;box-shadow:0 3px #ad7944}#tools .on small{color:#594720}.panel{background:#234548;border-radius:12px;padding:15px;margin-bottom:12px}h2{font-size:17px}p{font-size:14px;margin:6px 0}.cream{background:#fff2ce;color:#263f3b;border-bottom:4px solid #c9b88c}.cream small{color:#765732}.cream h2{font-size:19px;margin:6px 0}#voice{display:flex;align-items:center;gap:10px}#voice canvas{width:48px;background:#4c7471;border-radius:10px;flex:none}#action{background:#19393d;padding:10px 12px;min-height:74px;border-radius:10px;margin:12px 0;font-size:14px}#action button{flex:none}.bar{background:#132e31;height:7px;border-radius:8px;overflow:hidden;margin:4px 0 10px}.bar div{height:100%;background:#89d9a6}.meter{font-size:14px}.down{color:#ffaf91}.up{color:#8ee6b0}#go{width:100%;margin-top:4px}dialog{background:#fff4d8;color:#213d39;border:0;border-radius:16px;padding:22px;width:min(600px,94vw);max-height:88dvh}dialog::backdrop{background:#0c2229ae}dialog button{color:white}dialog h3{margin:15px 0 6px}dialog p{font-size:16px}table{width:100%;font-size:14px;text-align:center;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #dfd1af}footer{margin-top:12px}.pop{position:absolute;pointer-events:none;background:#143638;color:#ffde88;border-radius:8px;padding:6px;font-weight:bold;animation:rise 1.2s forwards}@keyframes rise{to{transform:translateY(-45px);opacity:0}}#log{font-size:14px;color:#d9e6d9}.line{border-top:1px solid #406162;padding-top:8px;margin-top:8px}
+@media(min-width:1050px){section{grid-template-columns:minmax(0,1fr) 310px}main{max-width:min(1260px,max(940px,calc(141vh - 178px)))}}
+@media(max-width:930px){main{padding:10px}section{grid-template-columns:minmax(0,1fr) 240px;gap:10px}.panel{padding:12px}#tools canvas{width:40px}#tools button{font-size:13px}}
+@media(max-width:750px){section{display:block}h1{font-size:17px}h1 b{font-size:21px}nav button{padding:8px;font-size:13px}.stats b{font-size:15px}.stats small{font-size:12px}#tools{gap:3px}#tools button{font-size:12px}#tools canvas{width:34px}#action{margin:8px 0}.panel{margin-bottom:8px}#go{margin:0 0 10px}footer{flex-wrap:wrap}header{margin-bottom:8px}.gold{padding:10px 12px}#grid button{min-width:0}.map{margin-top:4px}}
+.result{background:#173b3d;color:#fff5d3;border-radius:14px;padding:18px;margin-top:14px}.result h2{font-size:30px;color:#ffcf66;letter-spacing:-1px}.split{display:flex;overflow:hidden;height:9px;border-radius:5px;margin:14px 0 6px}.detail{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;justify-content:space-between}.result p:last-child{font-size:14px;color:#c4e1da;margin-top:12px}#mode{color:#ffcf66;font-size:14px;padding-left:6px}#criteria{margin-top:6px;font-size:13px;color:#ffdf91}html{overflow-wrap:anywhere}</style>
+<main><header><h1><b>1962</b> 대한민국 건설<span id="mode"></span></h1><nav><button onclick="notes()">탐구 노트</button><button onclick="report()">기록</button><button onclick="resetGame()">새 게임</button></nav></header>
+<section><div><div id="stats" class="stats"></div><div class="map"><canvas width="600" height="420" id="city"></canvas><div id="grid"></div></div><div id="tools"></div><div id="action" class="row" aria-live="polite"></div></div>
+<aside><div class="panel cream" id="news"></div><button id="go" class="gold" onclick="advance()">2년 진행</button><div class="panel" style="margin-top:12px"><div id="voice"><canvas id="face" width="24" height="24"></canvas><div id="quote"></div></div><div id="goal" class="line"></div></div><div class="panel"><div class="row"><h2>도시 현황</h2><small id="rank"></small></div><div id="criteria"></div><div id="meters"></div><div id="log" class="line"></div></div></aside></section>
+<footer><small id="save"></small><small>가상 도시 · 수치와 주민 대사는 창작이며 실제 통계나 증언이 아닙니다.</small></footer></main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button onclick="el('modal').close()">닫기</button></div><div id="content"></div></dialog>
+<script>
+const facts=[
+ ['제1차 경제 개발 계획','1962년부터 경공업과 산업 기반을 육성했다.','초기 산업 기반을 구축해야 합니다.'],
+ ['수출 확대','수출 중심 정책과 해외 자금 확보가 경제 개발에 기여했다.','공장 수익에 일시적 보너스 +2씩.'],
+ ['경공업 성장','노동 집약적 경공업이 성장하는 가운데 노동 환경 문제가 나타났다.','공장에 비해 생활 시설이 부족하면 생활 수준이 하락합니다.'],
+ ['사회 기반 시설 확충','경제 개발 과정에서 도로와 산업 기반 시설 건설이 추진되었다.','농촌과 도시의 기반 시설을 점검하세요.'],
+ ['경부 고속 도로와 새마을 운동','1970년 경부 고속 도로 개통과 농촌 생활 개선을 위한 정책이 추진되었다.','농촌 시설 수익 +2씩.'],
+ ['8·3 조치와 제1차 석유 파동','1972년 채무 부담 완화 조치가 시행되고 1973년 석유 파동이 발생했다.','기업 부채 -6, 공장당 수익 -3.'],
+ ['중화학 공업 육성','1970년대 철강·화학·조선 등의 중화학 공업을 집중 육성했다.','기술 발전과 산업 기반을 점검하세요.'],
+ ['수출 100억 달러','1977년 수출액이 100억 달러를 돌파했다.','공장 수익 +2씩.'],
+ ['제2차 석유 파동','1970년대 후반의 석유 파동과 물가 상승이 경제를 위협했다.','공장당 수익 -4.'],
+ ['산업 구조 조정','1980년대 초 중화학 공업에 대한 구조 조정이 실시되었다.','기업 부채가 높으면 추가 비용이 발생합니다.']
+];
+const el=id=>document.getElementById(id),types=['공장','발전소','농장','주택','보건소','학교','도로'],cost=[24,28,14,15,20,23,6],tips=['빈 땅을 눌러 건설 · 도로 옆 수익 +5P · 주택과 붙으면 생활 −3','공장 3곳에 전력 공급 · 주택과 붙으면 생활 −3','강변 수익 +4P · 식량과 농촌 소득 증가','12만 명 수용 · 공장과 발전소 옆은 피하세요','두 칸 이내 주택의 생활 개선 · 노동 환경 보호','기술 축적 · 두 칸 이내 공장 수익 증가','기존 도로와 이어서 건설 · 인접 공장 수익 증가'],metrics=['경제 성장','기술 발전','국민 생활','기업 부채','도농 격차'],key='town-62-v2',clamp=x=>Math.max(0,Math.min(100,x)),sign=x=>x>0?'+'+x:x,water=[1,11,20,21,30,40,50,51,61],dist=(i,j)=>Math.abs(i%10-j%10)+Math.abs(Math.floor(i/10)-Math.floor(j/10))
+let s,tool=0,pick=-1,undo=[],msg='',prev
+function fresh(hard=true){let b=Array(70).fill(-1);water.forEach(i=>b[i]=-2);for(let i=31;i<40;i++)b[i]=6;[15,25,45,55].forEach(i=>b[i]=6);for(let [i,k] of [[22,2],[12,2],[24,3],[14,3],[37,6],[27,0],[28,1],[46,3]])b[i]=k;return {b,hard,t:0,p:hard?68:88,n:30,m:[15,10,45,12,25],logs:[],bad:0,end:'',rewards:[],last:'강변 마을에서 시작합니다.'}}
+try{s=JSON.parse(localStorage.getItem(key))||fresh();prev=JSON.parse(localStorage.getItem(key+'prev'))}catch{s=fresh()}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));if(prev)localStorage.setItem(key+'prev',JSON.stringify(prev));el('save').textContent='이 브라우저에 자동 저장됨'}catch{el('save').textContent='저장 불가 · 기록에서 CSV를 내려받으세요'}}
+const year=()=>1962+2*s.t
+function simulation(b=s.b){
+let list=k=>b.flatMap((x,i)=>x===k?[i]:[]),near=(i,k,r=1)=>list(k).some(j=>dist(i,j)<=r),num=k=>list(k).length
+let plants=num(1),f=num(0),a=Math.min(f,3*plants,Math.floor(s.n/8)),farms=num(2),homes=num(3),care=num(4),schools=num(5),unmet=Math.max(0,s.n-12*homes),hunger=Math.max(0,s.n-16*farms),dirty=list(3).filter(i=>near(i,0)||near(i,1)).length,served=list(3).filter(i=>near(i,4,2)).length
+let shock=[0,2,0,0,0,-6,0,2,-7,0][s.t]||0
+let sales=list(0).map(i=>8+shock+Math.floor(s.m[1]/15)+(near(i,6)?5:0)+(near(i,5,2)?2:0)).sort((x,y)=>y-x).slice(0,a).reduce((x,y)=>x+y,0)
+let net=8+sales+list(2).reduce((sum,i)=>sum+2+(near(i,-2)?4:0)+(s.t===4?2:0),0)-plants*4-f*3-care*4-schools*4-homes-Math.floor(s.m[3]/10)*(s.t===9?2:1)
+let labor=Math.max(0,a-2*care),delta=[a*3+Math.min(a,Math.floor(s.m[1]/20))-(f-a)*2-(shock<0?2:0),Math.min(12,schools*4+Math.floor(a/2)),2+served*2+Math.min(care,3)-dirty*3-labor*2-Math.ceil(unmet/4)-Math.ceil(hunger/6)-(a===0?4:0),Math.max(0,f-2)*2+(net<0?5:-1)-(s.t===5?6:0),a*2-farms*2+Math.ceil(hunger/10)]
+if(s.hard){
+ net-=5+Math.floor(s.t/3)+Math.max(0,farms-3)*2+Math.max(0,plants-1)*2
+ if(shock<0)net-=plants*3
+ delta[2]-=1+labor+Math.floor(s.n/36)+Math.min(2,dirty)
+ delta[3]+=Math.max(0,f-2)+(shock<0?4:0)
+ delta[4]+=Math.max(0,a-2)
+}
+let m=s.m.map((x,i)=>clamp(x+delta[i])),n=Math.max(8,s.n+2*a+(m[2]>=60?2:0)-Math.ceil(unmet/6)-(m[2]<30?4:0))
+return {a,f,plants,farms,homes,care,schools,dirty,served,unmet,hunger,labor,net,m,n}}
+const quests=[['공장 2곳 가동',r=>r.a>=2],['주택 2곳 근처에 보건소 두기',r=>r.served>=2],['기술 30 달성',r=>r.m[1]>=30],['공장 4곳 가동 · 생활 55 이상',r=>r.a>=4&&r.m[2]>=55],['성장 80 · 생활 70 · 격차 25 이하',r=>r.m[0]>=80&&r.m[2]>=70&&r.m[4]<=25]]
+function action(){
+let k=s.b[pick],a=el('action'),r=simulation()
+a.innerHTML='<div><b>'+types[tool]+' · '+cost[tool]+'P</b><br>'+tips[tool]+'</div><button '+(!undo.length?'disabled':'')+' onclick="back()">무르기</button>'
+if(s.end){a.innerHTML=s.end;return}
+if(pick<0)return
+if(k===-2||k===6){a.innerHTML=k===-2?'강 바로 옆에 농장을 지으면 수확이 늘어요.':'도로에 붙은 공장은 운송비를 아껴 5P를 더 벌어요.';return}
+let remove=k>=0,price=remove?-Math.floor(cost[k]/3):cost[tool],b=s.b.slice();b[pick]=remove?-1:tool
+let q=simulation(b),invalid=!remove&&tool===6&&!s.b.some((v,j)=>v===6&&dist(j,pick)===1),reason=invalid?'기존 도로 옆에만 연결할 수 있어요.':price>s.p?'예산이 부족해요.':''
+a.innerHTML='<div><b>'+(remove?types[k]+' 철거 · '+(-price)+'P 회수':types[tool]+' 건설 · '+price+'P')+'</b><br>'+(reason||'기존 계획 대비 수입 '+sign(q.net-r.net)+'P · 생활 '+sign(q.m[2]-r.m[2])+' · 성장 '+sign(q.m[0]-r.m[0]))+'</div><button class="gold" id="build" '+(reason?'disabled':'')+'>'+(remove?'철거':'건설')+'</button>'
+el('build').onclick=()=>{undo.push([s.b,s.p]);s.b=b;s.p-=price;let e=document.createElement('span');e.className='pop';e.style.left=Math.min(84,pick%10*10)+'%';e.style.top=(Math.floor(pick/10)*14+6)+'%';e.textContent=sign(-price)+'P';el('grid').after(e);setTimeout(()=>e.remove(),1250);pick=-1;render()}}
+function back(){if(undo.length){[s.b,s.p]=undo.pop();pick=-1;render()}}
+function render(){
+let r=simulation(),t=s.t,m=s.m,q=quests[s.rewards.length],news=facts[Math.min(t,9)],end=s.end
+el('stats').innerHTML=[['재정',s.p+'P'],['턴 수입',end?'종료':sign(r.net)+'P'],['인구',s.n+'만'],['전력(공급/수요)',r.plants*3+' / '+r.f],['가동 공장',r.a+' / '+r.f]].map(([x,y])=>'<div><small>'+x+'</small><b>'+y+'</b></div>').join('')
+el('news').innerHTML=end?'<h2>'+end+'</h2><p>기록에서 결과를 비교해 보세요.</p>':'<small>'+year()+'–'+(year()+1)+'년　·　'+(t+1)+' / 10턴</small><h2>'+news[0]+'</h2><p>'+news[1]+'</p><small>게임 규칙 · '+['강변 농장 수입 +4P','가동 공장당 +2P','보건소 한 곳이 공장 두 곳의 노동 환경 보호','도로 옆 공장 수입 +5P','농장마다 이번 턴 +2P','부채 −6 · 가동 공장당 −6P','가까운 학교가 공장 수입 +2P','가동 공장당 +2P','가동 공장당 −7P','부채 유지 비용 두 배'][t]+'</small>'
+el('go').textContent=end?'결과 보기':'2년 진행　'+sign(r.net)+'P'
+let voice=r.unmet?['주민','주택이 '+r.unmet+'만 명분 부족해요.']:r.hunger?['농민','식량이 모자라요. 농장이 더 필요해요.']:r.a<r.f?['기술자',r.plants*3<r.f?'전력이 부족해 공장이 멈췄어요.':'공장에 일할 사람이 부족해요.']:r.dirty?['주민','집 바로 옆 굴뚝에서 연기가 나요.']:r.labor?['노동자','일하다 아프면 갈 곳이 없어요. 보건소가 필요해요.']:!r.schools?['학생','우리 동네에도 학교가 있으면 좋겠어요.']:['주민','살기 좋아졌어요. 다음 세대도 이곳에 남겠죠?']
+el('quote').innerHTML='<small>가상 주민 · '+voice[0]+'</small>'+voice[1]
+el('goal').innerHTML='<small>달성 '+s.rewards.length+'/5 · 이번 목표 보상 '+(s.hard?8:12)+'P</small>'+(q?q[0]:'모든 목표 달성!')
+el('rank').textContent=m[0]>=75?'산업 도시':m[0]>=40?'성장 도시':'강변 마을'
+el('meters').innerHTML=m.map((v,i)=>'<div class="row meter"><span>'+metrics[i]+'</span><b>'+v+' '+(end?'':'<span class="'+((r.m[i]-v)*(i<3?1:-1)<0?'down':'up')+'">'+sign(r.m[i]-v)+'</span>')+'</b></div><div class="bar"><div style="width:'+v+'%;'+(i>2?'background:#eea879':'')+'"></div></div>').join('')
+el('log').textContent=s.last
+el('go').className='gold'
+el('mode').textContent=s.hard?'도전':'기본'
+el('criteria').textContent=criteria()
+if(s.end)el('news').innerHTML='<small>나의 도시 운영 유형</small><h2>'+profile(s.logs).name+'</h2><p>'+s.end+'</p>'
+else if(s.p+r.net<0)el('go').textContent='재정 파탄 위험 · '+sign(r.net)+'P'
+else if(r.m[2]<(s.hard?30:25))el('go').textContent=(s.bad?'생활 위기 종료 위험':'생활 위기 주의')+' · 2년 진행'
+
+Array.from(el('grid').children).forEach((b,i)=>{b.className=pick===i?'pick':'';b.ariaLabel=(types[s.b[i]]||(s.b[i]===-2?'강':'빈 땅'))+' '+(i+1);b.disabled=!!end})
+Array.from(el('tools').children).forEach((b,i)=>{b.className=tool===i?'on':'';b.disabled=!!end})
+action();save();paint()
+}
+function advance(confirmed=false){
+if(!s.end&&!confirmed&&(s.p+simulation().net<0||(s.bad&&simulation().m[2]<(s.hard?30:25)))){show('운영 종료 위험','<p>현재 계획대로 진행하면 재정이나 생활 기준 때문에 이번 턴에 종료돼요. 닫기를 눌러 계획을 수정할 수 있어요.</p><button onclick="el(\'modal\').close();advance(true)">그대로 진행</button>');return}
+if(s.end)return report()
+let r=simulation(),bonus=0,goal=quests[s.rewards.length],y=year()
+if(goal&&goal[1](r)){s.rewards.push(goal[0]);bonus=s.hard?8:12}
+s.p+=r.net+bonus;s.m=r.m;s.n=r.n;s.t++;s.bad=s.m[2]<(s.hard?30:25)?s.bad+1:0
+s.last=(bonus?'목표 달성! +'+bonus+'P · ':'')+y+'년 수입 '+sign(r.net)+'P'+(s.bad?' · 생활 위기! 2턴 연속 '+(s.hard?30:25)+' 미만이면 실패':'')
+s.logs.push([y,s.p,s.n,...s.m,...types.map((_,i)=>s.b.filter(k=>k===i).length),bonus])
+s.end=s.bad>=2?'생활 위기로 운영 종료':s.p<0?'재정 파탄':s.t===10?s.m[2]<40?'생활 기준 미달':wins()?'균형 발전 달성!':'20년 완주 · 목표 미달':''
+pick=-1;undo=[];render();if(s.end)report()
+}
+function show(title,html){el('title').textContent=title;el('content').innerHTML=html;if(!el('modal').open)el('modal').showModal()}
+function notes(){show('강변 마을 운영법','<p>시설을 고르고 빈 땅을 눌러 효과를 확인한 뒤 건설하세요. 같은 턴의 작업은 무를 수 있고, 다음 턴부터는 건물을 누르면 철거할 수 있어요. 도로는 영구 시설입니다.</p><h3>1981년까지 균형 발전</h3><p>'+criteria()+' 조건을 모두 충족하세요. 재정이 음수가 되거나 생활이 두 턴 연속 '+(s.hard?30:25)+' 미만이면 운영이 끝나요.</p><p>발전소 하나와 인구 24만 명으로 공장 3곳을 가동해요. 주택 하나는 12만 명, 농장 하나는 16만 명을 지원해요. 강과 도로는 상하좌우로 붙어야 효과가 있고 학교와 보건소는 가로세로 합계 두 칸까지 닿아요.</p><p>기본 재원 8P에 생산 수익을 더하고 유지비와 부채 비용을 빼요. 공장이 3곳 이상이면 부채 부담이 커져요. 지표 옆 숫자는 이번 턴 예상 변화예요.</p><h3>운영 유형 판정</h3><p>매 턴 시설 수가 늘어난 만큼 건설비를 합산해요. 같은 턴에 지었다가 철거한 시설은 제외해요. 최종 지표와 목표 달성 여부를 함께 보고 이번 판의 운영 방식을 분류해요.</p>'+(s.hard?'<h3>도전 규칙</h3><p>시작 68P, 목표 보상 8P. 매 턴 행정비 5P가 들고 3턴마다 1P씩 올라요. 농장 4곳째, 발전소 2곳째부터 각각 추가 2P가 들어요. 석유 파동에는 발전소당 3P가 더 들고 부채도 4 늘어요. 인구 증가와 공장 밀집에 따른 생활·부채·격차 부담도 커져요.</p>':'')+'<h3>한국사 탐구</h3><p>동아출판 『한국사 2』 112~115쪽의 경제 개발, 석유 파동, 노동과 농촌 문제를 바탕으로 구성했어요. 정책 효과와 지역은 가상입니다. 건설 순서를 바꿔 본 뒤 어떤 규칙이 결과에 영향을 줬는지 비교해 보세요.</p>')}
+function resetGame(){show('새 게임','<p>지금까지 진행한 턴을 비교용으로 남기고 새 도시를 시작할까요? 이전 비교 기록은 교체됩니다.</p><p>도전은 68P로 시작하고 석유 파동 때 발전소 운영비가 올라요. 기술과 부채도 최종 평가에 들어가요.</p><button class="gold" onclick="restart(true)">도전 · 68P</button> <button onclick="restart(false)">기본 · 88P</button>')}
+function restart(hard){if(s.logs.length)prev=s.logs;s=fresh(hard);pick=-1;tool=0;undo=[];el('modal').close();render()}
+function report(){let row=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';show(s.end||'실험 기록',profileCard()+'<p>각 2년간의 운영 결과 · 가상 지표</p><table>'+row(['기간','성장','기술','생활','부채','격차'])+row(['초기',15,10,45,12,25])+s.logs.map(l=>row([l[0]+'~'+String(l[0]+1).slice(2),...l.slice(3,8)])).join('')+(prev?row(['전판 '+prev.length+'턴',...prev.at(-1).slice(3,8)]):'')+'</table><p>달성 목표　'+(s.rewards.join(' / ')||'아직 없음')+'</p><button onclick="csv(s.logs)" '+(!s.logs.length?'disabled':'')+'>이번 판 CSV</button> '+(prev?'<button onclick="csv(prev)">전판 CSV</button>':'')+' <button onclick="resetGame()">새 게임</button>')}
+function csv(rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[['시작 연도','재정','인구(만)',...metrics,...types,'목표 보상'],...rows].map(x=>x.join(',')).join('\n')],{type:'text/csv'}));a.download='강변마을-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function criteria(){return s.hard?'성장 ≥80 · 생활 ≥70 · 기술 ≥45 · 부채 ≤35 · 격차 ≤25':'성장 ≥70 · 생활 ≥60 · 격차 ≤35'}
+function wins(){let [g,t,l,d,q]=s.m;return s.hard?g>=80&&l>=70&&t>=45&&d<=35&&q<=25:g>=70&&l>=60&&q<=35}
+function profile(logs){
+let last=[1,1,2,3,0,0,13],paid=cost.map(()=>0)
+for(let row of logs){let current=row.slice(8,15);current.forEach((v,i)=>paid[i]+=Math.max(0,v-last[i])*cost[i]);last=current}
+let [f,p,a,h,c,e,r]=paid,spend=[f+p+r,h+c,a,e],total=spend.reduce((x,y)=>x+y,0),[g,t,l,d,q]=logs.at(-1).slice(3,8)
+let choices=[
+['산업 확장형','생산 기반에 가장 많이 투자했어요.','공장 주변의 주거 환경과 에너지 비용을 살펴보세요.'],
+['생활 우선형','집과 보건소에 가장 많이 투자했어요.','다음 판엔 학교와 공장을 연결해 수입도 늘려 보세요.'],
+['농촌 진흥형','농장에 가장 많이 투자했어요.','강가의 수익을 기술과 일자리로 연결해 보세요.'],
+['기술 선도형','학교에 가장 많이 투자했어요.','학교 가까이에 공장을 놓으면 연구 성과가 수입으로 이어져요.']]
+let top=Math.max(...spend),winner=spend.indexOf(top),sorted=spend.slice().sort((a,b)=>b-a)
+let [name,why,tip]=!total?['현상 유지형','시설을 추가하지 않고 기존 도시를 운영했어요.','첫 턴에 공장과 보건소를 하나씩 더 지어 비교해 보세요.']:top/total<.41||sorted[0]===sorted[1]?['균형 투자형','여러 분야에 건설비를 나눠 썼어요.','투자가 고르게 이뤄져도 생활과 성장 결과는 다를 수 있어요.']:choices[winner]
+if(d>35&&winner===0&&total){name='차입 확장형';why='산업에 가장 많이 투자했고 부채 지표가 '+d+'까지 올랐어요.'}
+return {name,why,tip,spend,total}}
+function profileCard(){
+if(!s.logs.length)return '<p>첫 턴을 마치면 운영 유형을 확인할 수 있어요.</p>'
+let {name,why,tip,spend,total}=profile(s.logs)
+return '<article class="result"><small>'+(s.hard?'도전':'기본')+' · '+(s.end?'최종 운영 유형':'현재 운영 유형')+'</small><h2>'+name+'</h2><p>'+why+'</p><div class="split">'+spend.map((v,i)=>'<i style="width:'+100*v/(total||1)+'%;background:'+['#ffc461','#8be1ce','#aacc66','#b6abfa'][i]+'"></i>').join('')+'</div><div class="detail">'+spend.map((v,i)=>'<span>'+['산업·도로','생활','농촌','기술'][i]+' '+v+'P</span>').join('')+'</div><p>'+tip+'</p></article>'+(prev?.length?'<p>지난 판 유형　<b>'+profile(prev).name+'</b></p>':'')+'<p>'+criteria()+'</p>'
+}
+
+</script><script>
+let g,T=0
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function tree(x,y,z=1){g.save();g.translate(x,y);g.scale(z,z);box(-8,0,18,4,'#639751');box(-2,-7,4,10,'#885c39');box(-9,-16,18,10,'#2f7048');box(-6,-20,12,16,'#337950');box(-8,-17,14,9,'#46994f');box(-5,-21,10,10,'#69b957');box(-4,-20,5,4,'#abdb68');g.restore()}
+function house(k,level){let wall=['#e7a373','#a2bcbb','','#fff0b7','#ecf2dd','#f5d597'][k],roof=['#586178','#47869a','','#d2633d','#329985','#4376a5'][k],h=level?13:0
+box(5,46,52,8,'#679757');box(8,24-h,44,25+h,'#724d3c');box(10,23-h,34,24+h,wall);box(44,23-h,6,24+h,'#bf9166')
+for(let i=0;i<(level?2:1);i++)for(let x of [13,23,33]){let y=29-13*i;box(x-1,y-1,8,9,'#fff2c3');box(x,y,6,7,'#294959');box(x+1,y+1,4,3,'#87c7da')}
+box(23,37,8,11,'#805235');box(25,39,4,5,'#f6c267');box(21,48,12,3,'#ecce98')
+if(k<2){for(let x of [15,37]){box(x,3,8,22,'#744d43');for(let y of [5,13])box(x,y,7,4,'#f0d5af');box(x-1,1,10,4,'#4a5057')}box(5,20,50,6,roof);box(6,17,48,4,'#a3bdbe');if(k===1){box(20,25,15,15,'#42536a');for(let j=0;j<10;j++)box(28-Math.floor(j/2)+(j>4?3:0),27+j,4,'#ffe35e')}else{box(32,32,15,15,'#53616b');for(let j=0;j<4;j++)box(33,33+3*j,13,1,'#91abb2')}return}
+box(4,23-h,52,4,'#774e40');for(let j=0;j<6;j++){box(4+2*j,21-h-2*j,52-4*j,3,roof);box(5+2*j,21-h-2*j,3,2,'#ffd48d')}box(14,10-h,32,2,'#ffdf8a')
+if(k===4){box(20,11,16,15,'#fffce2');box(26,12,4,13,'#d94439');box(22,16,12,5,'#d94439')}
+if(k===5){box(26,3,2,10,'#4b5d63');box(28,3,10,6,'#fff5d9');box(31,4,4,2,'#ed644e');box(31,6,4,2,'#4478b7')}
+}
+function draw(k,i=0){if(k===2){box(4,8,52,45,'#876835');box(5,9,50,42,'#e7bc53');for(let j=0;j<5;j++){box(6,14+j*8,48,3,'#ba8438');for(let l=0;l<7;l++)box(7+l*7,11+j*8,4,4,'#ffdf69')}box(35,12,16,13,'#f4e5b0');box(39,17,6,8,'#724635');box(32,7,22,7,'#a84b30');box(36,4,14,4,'#de7246');return}
+if(k===6){let v=i%10===5||s.b[i+10]===6||s.b[i-10]===6,h=i<0||Math.floor(i/10)===3||s.b[i-1]===6||s.b[i+1]===6;if(!v&&!h)h=true
+for(let n of [0,1]){let c=n?'#64757b':'#e1c89a',a=n?12:8,w=n?36:44;if(v)box(a,0,w,60,c);if(h)box(0,a,60,w,c)}
+for(let j=0;j<60;j+=20){if(h)box(j,29,10,2,'#f5dfa5');if(v)box(29,j,2,10,'#f5dfa5')}return}
+house(k,k===3&&s.m[0]>=45);if(k===3)tree(48,49,.72);if(k===0&&s.m[0]>=60){box(3,31,10,17,'#88aabd');box(2,30,12,3,'#476478')}}
+function car(x,y,c){box(x,y+3,21,9,'#273e40');box(x+1,y,19,10,c);box(x+4,y+1,10,8,'#c8eeee');box(x+6,y+1,6,8,c);box(x+18,y+1,2,3,'#fff6a1')}
+function paint(){g=el('city').getContext('2d')
+s.b.forEach((k,i)=>{g.save();g.translate(i%10*60,Math.floor(i/10)*60);box(0,0,60,60,['#9ec967','#a7cc70','#a1c967'][i%3]);box(0,0,60,1,'#87b666');box(0,0,1,60,'#87b666')
+if(k===-2){box(0,0,60,60,'#469fc0');for(let j=0;j<5;j++){box((i*11+j*15+T*2)%46,j*12+4,12,2,'#8fdde2')}for(let x of [0,1])if(s.b[i+(x?1:-1)]!==-2){box(x?55:0,0,5,60,'#eed391');box(x?52:5,0,3,60,'#79cacb')}if(i===30){box(0,8,60,44,'#946343');for(let j=0;j<10;j++)box(j*6,11,5,38,'#deb77b')}}
+else{for(let j=0;j<12;j++)box((i*j*7+14*j)%55,(i*7+11*j)%55,3,2,j%3?'#8ebb5a':'#c2dc77')
+if(k===-1){if(i%3===0||i<10||i%10===9||i>59){tree(16,35,.95);tree(37,27,1.13);tree(34,50,.82)}else if(i%4===1)tree(42,45,.78);else for(let j=0;j<4;j++)box(12+j*9,25+j%2*8,3,3,'#fff2a2')}
+else draw(k,i)}
+g.restore()})
+for(let i=0;i<2+Math.floor(s.m[0]/25);i++)car(i%2?600-(T*4+i*125)%630:(T*4+i*125)%630-25,i%2?195:214,['#f5c358','#ef8260','#fff1ca','#9dc8e1'][i%4])
+for(let i=0;i<Math.min(12,s.n/6);i++){let x=64+(T*2+i*73)%525,y=i%2?182:230;box(x,y,5,5,'#774737');box(x,y+4,5,6,i%2?'#ca5152':'#3575a6');box(x+T%2*3,y+10,2,3,'#364447')}
+g=el('face').getContext('2d');box(4,19,16,5,'#ee9e4a');box(6,5,12,14,'#f9c38d');box(4,5,16,6,'#543c33');box(6,3,12,3,'#543c33');box(5,10,2,4,'#543c33');box(9,12,2,2,'#352b2c');box(15,12,2,2,'#352b2c');box(11,16,4,1,'#8a4841')}
+types.forEach((n,i)=>{let b=document.createElement('button');b.innerHTML='<canvas width=60 height=60></canvas>'+n+'<small>'+cost[i]+'P</small>';g=b.firstChild.getContext('2d');draw(i,-1);b.onclick=()=>{tool=i;pick=-1;render()};el('tools').append(b)})
+s.b.forEach((_,i)=>{let b=document.createElement('button');b.onclick=()=>{pick=pick===i?-1:i;render()};el('grid').append(b)})
+render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden&&!s.end){T++;paint()}},140)
+
+</script></html>
